@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentina, ¿quieres ser mi San Valentín?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ff6fa1;
+      --soft-pink:#ffd9e8;
+      --bg:#fff7fb;
+      --text:#5a2a3a;
+    }
+
+    .decoracion-fondo{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      font-family:'Baloo 2', cursive;
+      font-weight:700;
+      color:#ff9ac2;
+      opacity:0.15;
+    }
+
+    .decoracion-fondo span{
+      position:absolute;
+      font-size:clamp(18px,3vw,32px);
+      transform:rotate(calc(-25deg + 50deg * var(--r)));
+      animation:flotar 12s infinite ease-in-out alternate;
+    }
+
+    .decoracion-fondo span:nth-child(1){ top:10%; left:5%; --r:0.2 }
+    .decoracion-fondo span:nth-child(2){ top:30%; left:70%; --r:0.6 }
+    .decoracion-fondo span:nth-child(3){ top:60%; left:15%; --r:0.8 }
+    .decoracion-fondo span:nth-child(4){ top:75%; left:60%; --r:0.4 }
+    .decoracion-fondo span:nth-child(5){ top:45%; left:40%; --r:0.7 }
+    .decoracion-fondo span:nth-child(6){ top:20%; left:35%; --r:0.3 }
+
+    @keyframes flotar{
+      from{ transform:translateY(0) rotate(-10deg); }
+      to{ transform:translateY(-20px) rotate(10deg); }
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'Baloo 2', cursive;
+      background:linear-gradient(180deg,#fff7fb,#ffeef6);
+      overflow:hidden;
+      color:var(--text);
+      position:relative;
+    }
+
+    .card{
+      position:relative;
+      width:95%;
+      max-width:850px;
+      background:white;
+      border-radius:28px;
+      padding:50px 30px;
+      text-align:center;
+      box-shadow:0 20px 60px rgba(255,105,150,0.15);
+      position:relative;
+    }
+
+    .imagen-superior{
+      width:180px;
+      display:block;
+      margin:0 auto 20px auto;
+    }
+
+    h1{
+      font-size:clamp(30px,5vw,48px);
+      margin:0 0 10px;
+      font-weight:800;
+    }
+
+    .subtitle{
+      font-family:'Quicksand', sans-serif;
+      font-size:18px;
+      margin-bottom:25px;
+      opacity:0.8;
+    }
+
+    /* Cute hugging characters */
+    .monitos{
+      font-size:70px;
+      margin:10px 0 20px;
+      animation:latido 1.5s infinite ease-in-out;
+    }
+
+    @keyframes latido{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.08)}
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      margin-top:15px;
+      position:relative;
+    }
+
+    button{
+      padding:15px 30px;
+      font-size:18px;
+      border-radius:16px;
+      border:none;
+      cursor:pointer;
+      font-family:'Baloo 2';
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    #si{
+      background:var(--pink);
+      color:white;
+      box-shadow:0 8px 20px rgba(255,105,150,0.4);
+    }
+
+    #si:hover{
+      transform:scale(1.1);
+    }
+
+    #no{
+      background:var(--soft-pink);
+      color:#a83a62;
+      position:relative;
+    }
+
+    .mensaje{
+      margin-top:30px;
+      font-family:'Quicksand', sans-serif;
+      font-size:18px;
+      display:none;
+      animation:fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    /* Falling hearts */
+    .heart{
+      position:absolute;
+      color:var(--pink);
+      font-size:20px;
+      animation:fall linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes fall{
+      from{transform:translateY(-10vh)}
+      to{transform:translateY(110vh)}
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Palabras decorativas de fondo -->
+<div class="decoracion-fondo">
+  <span>TE AMO 💖</span>
+  <span>Mi preciosa ✨</span>
+  <span>Mi cielito 💕</span>
+  <span>Mi vidita 💗</span>
+  <span>Amorcito 💞</span>
+  <span>Eres mía 💘</span>
+</div>
+
+<div class="card" id="card">
+  
+  <!-- Imagen superior -->
+  <img src="monito.png" alt="" class="imagen-superior">
+  <h1 id="titulo">Valentina 💕<br>¿Quieres ser mi San Valentín?</h1>
+  <div class="subtitle">Eres mi persona favorita en todo el universo ✨</div>
+
+  <div class="monitos">🐵💞🐵</div>
+
+  <div class="buttons" id="botones">
+    <button id="no">NO</button>
+    <button id="si">SÍ</button>
+  </div>
+
+  <div class="mensaje" id="mensaje">
+    <h2>¡Sabía que ibas a decir que sí! 💖</h2>
+    <p>
+      Mi amor hermoso, contigo todo es más bonito. 
+      Tu sonrisa ilumina mis días, tu voz calma mi corazón 
+      y tus abrazos son mi lugar favorito en el mundo. 
+      Gracias por existir, por amarme y por hacerme tan feliz. 
+      Quiero seguir escribiendo nuestra historia juntos, 
+      llena de risas, sueños y muchísimo amor. 💗✨
+    </p>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const siBtn = document.getElementById("si");
+  const mensaje = document.getElementById("mensaje");
+  const botones = document.getElementById("botones");
+  const card = document.getElementById("card");
+
+  let escalaSi = 1;
+
+  // El botón NO nunca sale de la tarjeta
+  function moverNo(){
+    const maxX = card.clientWidth - noBtn.offsetWidth - 30;
+    const maxY = card.clientHeight - noBtn.offsetHeight - 30;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    // Cada intento hace crecer el botón SÍ
+    escalaSi += 0.15;
+    siBtn.style.transform = `scale(${escalaSi})`;
+  }
+
+  // Hace prácticamente imposible presionarlo
+  noBtn.addEventListener("mouseover", moverNo);
+  noBtn.addEventListener("mousedown", moverNo);
+  noBtn.addEventListener("click", (e)=>{
+    e.preventDefault();
+    moverNo();
+  });
+
+  siBtn.addEventListener("click", ()=>{
+    document.getElementById("titulo").innerHTML = "¡Sabía que ibas a decir que SÍ! 💘";
+    botones.style.display = "none";
+    mensaje.style.display = "block";
+    lanzarCorazones();
+  });
+
+  function lanzarCorazones(){
+    for(let i=0;i<30;i++){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.animationDuration = (Math.random()*3+3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),6000);
+    }
+  }
+</script>
+
+
+
+<script>
+  // Corazones suaves cayendo en el fondo constantemente
+  function crearCorazonFondo(){
+    const heart = document.createElement("div");
+    heart.innerHTML = "💗";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.top = "-5vh";
+    heart.style.fontSize = (Math.random()*15 + 15) + "px";
+    heart.style.opacity = Math.random()*0.5 + 0.3;
+    heart.style.pointerEvents = "none";
+    heart.style.zIndex = "0";
+    heart.style.transition = "transform linear";
+
+    document.body.appendChild(heart);
+
+    const duracion = Math.random()*5 + 5;
+    heart.animate([
+      { transform: "translateY(0)" },
+      { transform: "translateY(110vh)" }
+    ],{
+      duration: duracion * 1000,
+      easing: "linear"
+    });
+
+    setTimeout(()=>heart.remove(), duracion*1000);
+  }
+
+  setInterval(crearCorazonFondo, 300);
+</script>
+
+</body>
+</html>
